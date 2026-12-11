@@ -9,14 +9,18 @@
 
 static int failures = 0;
 
-#define CHECK(condition, message)                         \
-    do {                                                  \
-        if (condition) {                                  \
-            printf("  OK    %s\n", message);              \
-        } else {                                          \
-            printf("  ECHEC %s\n", message);              \
-            failures++;                                   \
-        }                                                 \
+#define CHECK(condition, message)            \
+    do                                       \
+    {                                        \
+        if (condition)                       \
+        {                                    \
+            printf("  OK    %s\n", message); \
+        }                                    \
+        else                                 \
+        {                                    \
+            printf("  ECHEC %s\n", message); \
+            failures++;                      \
+        }                                    \
     } while (0)
 
 /* Clignotant horizontal centré en (5, 5) :  . . .  /  X X X  /  . . . */
@@ -56,14 +60,10 @@ static void testBlinker(void)
     printf("nextGeneration\n");
     Cell **grid = createBlinker();
     nextGeneration(grid);
-    int vertical = grid[4][5].status == ALIVE && grid[5][5].status == ALIVE
-                   && grid[6][5].status == ALIVE && grid[5][4].status == DEAD
-                   && grid[5][6].status == DEAD;
+    int vertical = grid[4][5].status == ALIVE && grid[5][5].status == ALIVE && grid[6][5].status == ALIVE && grid[5][4].status == DEAD && grid[5][6].status == DEAD;
     CHECK(vertical, "le clignotant horizontal devient vertical");
     nextGeneration(grid);
-    int horizontal = grid[5][4].status == ALIVE && grid[5][5].status == ALIVE
-                     && grid[5][6].status == ALIVE && grid[4][5].status == DEAD
-                     && grid[6][5].status == DEAD;
+    int horizontal = grid[5][4].status == ALIVE && grid[5][5].status == ALIVE && grid[5][6].status == ALIVE && grid[4][5].status == DEAD && grid[6][5].status == DEAD;
     CHECK(horizontal, "puis redevient horizontal");
     freeGrid(grid);
 }
@@ -74,7 +74,8 @@ int main(void)
     testCountNeighbours();
     testBlinker();
 
-    if (failures > 0) {
+    if (failures > 0)
+    {
         printf("\n%d test(s) en échec\n", failures);
         return EXIT_FAILURE;
     }
