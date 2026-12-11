@@ -1,0 +1,2 @@
+Entre make run et make test on voit que 4 test sont en echec donc il doit y avoir unn bug avec les conditions ou les verifiactions des voisins voisines
+
